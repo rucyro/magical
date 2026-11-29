@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="오늘도 마법소녀가 죽었다">
+<meta property="og:description" content="마포 7분대, 결원 1명. 오늘 밤 충원.">
+<meta property="og:image" content="img/seori.webp">
+<title>오늘도 마법소녀가 죽었다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* 레이아웃: 비 오는 밤의 전광판 아래. 위는 화려한 광고(표지), 아래로 내려갈수록 협회 서류와 진실. 한 가지 테마(밤)로 고정. */
+:root{
+  --night:#0d0f1a; --night-2:#151829; --rain:#c9d6ee; --mute:#8790ab;
+  --neon:#ff6fae; --ice:#8fd3ff; --paper:#e9e3d3; --ink:#2a2620; --stamp:#c4262f;
+  --serif:"Nanum Myeongjo","Noto Serif KR",serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"Nanum Gothic Coding",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--rain);font-family:var(--sans);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0;text-wrap:balance;color:#f3f5fb}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--mute);margin:0 0 10px}
+section{padding-block:72px}
+section+section{border-top:1px solid #23273b}
+
+/* 히어로 */
+.hero{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:center;padding-block:40px 64px}
+.cover{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #2a2f48,0 30px 80px -20px rgba(255,111,174,.35)}
+.cover img{display:block;width:100%;height:auto}
+.logo{width:100%;max-width:560px;height:auto;display:block;margin:0 0 20px -6px}
+.lede{font-size:18px;max-width:34em;margin:0 0 28px;color:#dfe5f3}
+.lede b{color:#fff;font-weight:700}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--neon);color:#1a0a12;font-weight:700;text-decoration:none;
+  padding:14px 24px;border-radius:999px;font-size:17px;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--neon)}
+.cta:focus-visible,.redact:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{font-family:var(--mono);font-size:13px;border:1px solid #2e3450;border-radius:4px;padding:3px 10px;color:var(--mute)}
+
+/* 속보 띠 */
+.ticker{display:flex;align-items:stretch;background:#16080c;border-block:1px solid #3a1820;overflow:hidden;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.ticker .tag{flex:none;background:var(--stamp);color:#fff;font-weight:700;padding:10px 18px;z-index:1}
+.ticker .run{flex:1;min-width:0;overflow:hidden;white-space:nowrap;padding:10px 0}
+.ticker .run p{display:inline-block;margin:0;padding-left:100%;animation:run 26s linear infinite;color:#f0d5da}
+@keyframes run{to{transform:translateX(-100%)}}
+
+/* 공지 vs 진실 */
+.notice{display:grid;gap:14px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid #2a2f48;border-radius:6px;overflow:hidden}
+.row>div{padding:18px 20px;min-width:0}
+.row .pub{background:var(--night-2)}
+.row .pub small,.row .true small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-bottom:4px}
+.row .pub small{color:var(--ice)}
+.row .true{background:var(--paper);color:var(--ink)}
+.row .true small{color:var(--stamp)}
+.redact{all:unset;cursor:pointer;display:inline;background:var(--ink);color:transparent;border-radius:2px;transition:color .3s,background .3s;font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.6;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.redact.open{background:transparent;color:var(--ink)}
+.hint{font-family:var(--mono);font-size:13px;color:var(--mute);margin-top:14px}
+
+/* 인물 */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.cards img{display:block;width:100%;height:auto;border-radius:6px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.more div{border:1px dashed #343a58;border-radius:6px;padding:18px 20px}
+.more h3{margin:0 0 4px;font-family:var(--serif);font-size:20px;color:#fff}
+.more p{margin:0;color:var(--mute)}
+.more q{display:block;margin-top:8px;color:#dfe5f3;font-family:var(--serif)}
+
+/* 서류철 */
+.file{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:28px}
+.file img{width:100%;height:auto;border-radius:6px;display:block}
+details{margin-top:24px;border:1px solid #2a2f48;border-radius:6px;background:var(--night-2)}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"펼치기";font-family:var(--mono);font-size:13px;color:var(--mute);font-weight:400}
+details[open] summary::after{content:"접기"}
+.reader{max-width:720px;margin:0 auto;padding:0 0 20px}
+.reader img{display:block;width:100%;height:auto}
+
+/* 경고 */
+.warn{display:grid;gap:12px;margin-top:24px;max-width:40em}
+.warn p{margin:0;padding-left:16px;border-left:3px solid var(--stamp)}
+.end{text-align:center;padding-block:80px 96px}
+.end h2{margin-bottom:24px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding-block:0 40px;font-family:var(--mono)}
+
+
+/* 인물 그리드 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tab{all:unset;cursor:pointer;font-weight:500;font-size:15px;padding:10px 18px;border:1px solid #2a2f48;background:var(--night-2);color:#c9d0e4;border-radius:2px}
+.tab:hover{border-color:#4a5274}
+.tab.on{border-color:var(--ice);color:var(--ice);background:#12263a}
+.tab:focus-visible,.pic:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-top:28px}
+.p{min-width:0;border-bottom:1px solid #23273b;padding-bottom:16px}
+.p.wide{grid-column:span 2}
+.pic{all:unset;display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#0a0c15;cursor:default;width:100%}
+.p.wide .pic{aspect-ratio:auto;height:0;padding-bottom:calc(62.5% - 0px)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:opacity .45s,transform .6s}
+.p.wide .pic img{object-position:50% 40%}
+.pic .alt{opacity:0}
+.pic.can{cursor:pointer}
+.pic.can:hover img{transform:scale(1.03)}
+.pic.tf .alt{opacity:1}.pic.tf .main{opacity:0}
+.badge{position:absolute;top:12px;right:12px;font-family:var(--mono);font-weight:700;font-size:14px;padding:4px 9px;background:rgba(10,12,22,.82);border:1px solid #3a4160;color:#fff;z-index:2}
+.flip{position:absolute;left:12px;bottom:12px;z-index:2;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(10,12,22,.78);border:1px solid var(--c,#fff);color:var(--c,#fff)}
+.pic.tf .flip::after{content:" · 해제"}
+.fac{display:flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--c,var(--ice))}
+.p h3{margin:4px 0 0;font-size:24px;font-weight:700;color:#fff;font-family:var(--sans)}
+.p .role{margin:2px 0 0;color:var(--mute);font-size:14px}
+.p q{display:block;margin-top:10px;font-family:var(--serif);color:#dfe5f3;font-size:15px;line-height:1.55}
+.p q::before,.p q::after{content:""}
+.bar{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.bar i{flex:1;height:4px;background:#23273b;position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--g)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}.p.wide{grid-column:auto}}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .cover{max-width:420px;margin:0 auto}
+  .row,.cards,.more,.file{grid-template-columns:1fr}
+  section{padding-block:56px}
+}
+@media (prefers-reduced-motion:reduce){.ticker .run p{animation:none;padding-left:0}.cta,.redact{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="cover"><img src="img/cover.webp" alt="비 오는 밤, 전광판 아래에서 젖은 리본을 쥔 마법소녀 서리" width="800" height="1200"></div>
+    <div>
+      <img class="logo" src="img/logo.webp" alt="오늘도 마법소녀가 죽었다">
+      <p class="lede">화려한 영웅, 마법소녀. 마력을 쓸수록 몸이 오염되고, 평균 생존 기간은 1년.<br>협회는 그 죽음을 <b>'명예 은퇴'</b>라고 부른다.<br><br>마포 7분대, 결원 1명. 오늘 밤 충원.<br>당신은 담당관일 수도, 마법소녀일 수도, 그 무엇일 수도 있다.</p>
+      <a class="cta" href="https://crack.wrtn.ai" target="_blank" rel="noopener">크랙에서 플레이하기 →</a>
+      <div class="meta"><span>피폐 · 현대 판타지</span><span>마법소녀</span><span>자유 설정</span><span>이미지 155장</span></div>
+    </div>
+  </header>
+</div>
+
+<div class="ticker" role="marquee" aria-label="속보">
+  <span class="tag">속보</span>
+  <div class="run"><p>마포구 괴인 출현… 마법소녀 1명 '명예 은퇴' &nbsp;·&nbsp; 협회 "유가족에 깊은 위로… 분대 운영엔 차질 없어" &nbsp;·&nbsp; 이번 분기 손실률 28%, 협회 "양호한 수준" &nbsp;·&nbsp; 정화석 공급 지연 계속</p></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <p class="eyebrow">협회 공지 / 감사실 기록</p>
+    <h2>세상이 아는 것, 그리고 서류에 남은 것</h2>
+    <div class="notice">
+      <div class="row"><div class="pub"><small>협회 공지</small>마법소녀는 서울을 지키는 영웅입니다.</div><div class="true"><small>감사실</small><button class="redact" aria-label="가려진 기록 보기">마력을 쓸수록 오염되고, 100에 닿으면 죽거나 괴인이 된다.</button></div></div>
+      <div class="row"><div class="pub"><small>협회 공지</small>은퇴한 대원의 리본은 로비에 걸어 기립니다.</div><div class="true"><small>감사실</small><button class="redact" aria-label="가려진 기록 보기">'은퇴'한 대원은 아무도 살아서 나가지 않았다.</button></div></div>
+      <div class="row"><div class="pub"><small>협회 공지</small>정화석은 실적에 따라 공정하게 배급합니다.</div><div class="true"><small>감사실</small><button class="redact" aria-label="가려진 기록 보기">정화석은 쓰러진 괴인에게서 나온다. 괴인은 전부 마법소녀였다.</button></div></div>
+    </div>
+    <p class="hint">검은 줄을 누르면 가려진 기록이 보입니다.</p>
+  </section>
+
+  <section id="people">
+    <p class="eyebrow">01 / PERSONNEL &amp; ANOMALIES</p>
+    <h2>인물과 괴인<span style="color:var(--neon)">.</span></h2>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-f="all">전체</button>
+      <button class="tab" data-f="squad">❄ 마포 7분대</button>
+      <button class="tab" data-f="assoc">◆ 협회</button>
+      <button class="tab" data-f="solo">🎀 8분대</button>
+      <button class="tab" data-f="anomaly">✕ 괴인</button>
+    </div>
+    <p class="hint" style="margin-top:6px">✦ 표시가 있는 인물은 사진을 누르면 변신한 모습이 보입니다.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">대원 카드</p>
+    <h2>협회 대원 기록</h2>
+    <div class="cards">
+      <img src="img/seori.webp" alt="한서리 대원 카드" loading="lazy" width="1000" height="640">
+      <img src="img/bom.webp" alt="윤봄 대원 카드" loading="lazy" width="1000" height="640">
+      <img src="img/yuna.webp" alt="차유나 대원 카드" loading="lazy" width="1000" height="640">
+      <img src="img/file0412.webp" alt="기밀 사건 파일 0412" loading="lazy" width="1000" height="640">
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">웹툰</p>
+    <h2>프롤로그 · 결원 1명</h2>
+    <p style="max-width:36em;color:#dfe5f3">전광판의 광고, 골목의 리본, 셋뿐인 정화석. 그리고 밤 11시의 초인종.</p>
+    <details>
+      <summary>프롤로그 웹툰 읽기</summary>
+      <div class="reader">
+        <img src="img/prologue1.jpg" alt="프롤로그 1" loading="lazy" width="1000">
+        <img src="img/prologue2.jpg" alt="프롤로그 2" loading="lazy" width="1000">
+        <img src="img/prologue3.jpg" alt="프롤로그 3" loading="lazy" width="1000">
+        <img src="img/prologue4.jpg" alt="프롤로그 4" loading="lazy" width="1000">
+        <img src="img/prologue5.jpg" alt="프롤로그 5" loading="lazy" width="1000">
+        <img src="img/prologue6.jpg" alt="프롤로그 6" loading="lazy" width="1000">
+      </div>
+    </details>
+
+    <div class="file">
+      <div>
+        <p class="eyebrow" style="color:var(--stamp)">열람 등급 S</p>
+        <h2>기밀 사건 파일 #0412</h2>
+        <p style="color:#dfe5f3">2024년 8월 14일, 비 오는 옥상. 정화석 신청 3회 반려. 보디캠에 남은 마지막 말은 "서리야, 나 괜찮아."<br><span style="color:var(--mute)">이 파일의 열람 기록은 37건. 37건 모두 같은 사람이다.</span></p>
+      </div>
+      <img src="img/file0412.webp" alt="" loading="lazy" width="1000" height="640">
+    </div>
+    <details>
+      <summary>사건 파일 열람하기</summary>
+      <div class="reader"><img src="img/file0412-full.jpg" alt="기밀 사건 파일 0412 전체" loading="lazy" width="1000"></div>
+    </details>
+  </section>
+
+  <section>
+    <p class="eyebrow">플레이 전에</p>
+    <h2>이 이야기의 규칙</h2>
+    <div class="warn">
+      <p>☠ 오염이 100에 닿으면, 그다음은 죽음 또는 괴인.</p>
+      <p>💎 정화석은 늘 모자라고, 누구에게 줄지는 당신이 정한다.</p>
+      <p>⚠ 이 이야기에서는, 누군가 죽을 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>오늘 밤 11시, 초인종이 울린다</h2>
+    <a class="cta" href="https://crack.wrtn.ai" target="_blank" rel="noopener">크랙에서 플레이하기 →</a>
+  </section>
+  <footer>루시로 · 오늘도 마법소녀가 죽었다</footer>
+</div>
+
+<script>
+document.querySelectorAll('.redact').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('open')));
+
+const P=[
+ {f:'squad',fac:'MAPO SQUAD 07',c:'#8fd3ff',img:'p_A',tf:'p_At',name:'한서리',role:'24 · 분대장 · 얼음',q:'정 주지 마. 어차피 다 죽어.',con:60},
+ {f:'squad',fac:'MAPO SQUAD 07',c:'#ff8fc0',img:'p_B',tf:'p_Bt',name:'윤봄',role:'20 · 신입 · 꽃 · 치유',q:'마법소녀는 영웅이잖아요!',con:5},
+ {f:'squad',fac:'MAPO SQUAD 07',c:'#ff8a4c',img:'p_C',tf:'p_Ct',name:'차유나',role:'22 · 돌격 · 불꽃',q:'또 위에서 명령만 할 거면, 꺼져.',con:40},
+ {f:'solo',fac:'MAPO SQUAD 08',c:'#c8b6e8',img:'p_H',tf:'p_Ht',name:'나희수',role:'26 · 8분대 단독 · 리본과 실',q:'나는 안 죽어. 다 내가 먹었으니까.',badge:'실적 1위'},
+ {f:'assoc',fac:'ASSOCIATION',c:'#d6dae6',img:'p_D',name:'진세화',role:'38 · 협회 이사',q:'양호하네요. 충원은 오늘 중으로.',badge:'이사'},
+ {f:'anomaly',fac:'ANOMALY · NAMED',c:'#b89cff',img:'p_E',name:'검은 나비',role:'노래하는 괴인',q:'여기는 안 아파. 같이 가자.',badge:'S'},
+ {f:'anomaly',fac:'CATASTROPHE',c:'#ffffff',img:'p_G',name:'흰 신부',role:'재앙급 · 서울 상공',q:'하늘에 금이 가는 날, 리본이 비처럼 내린다.',badge:'재앙',wide:1},
+ {f:'anomaly',fac:'ANOMALY',c:'#ff6fae',img:'p_F1',name:'쇼윈도의 아이돌',role:'폐점 백화점',q:'유품: 손때 묻은 팬레터',badge:'B',wide:1},
+ {f:'anomaly',fac:'ANOMALY',c:'#ff6fae',img:'p_F2',name:'막차의 안내원',role:'심야 지하철',q:'유품: 엄마의 메모가 붙은 교통카드',badge:'B',wide:1},
+ {f:'anomaly',fac:'ANOMALY',c:'#ff6fae',img:'p_F3',name:'거울 너머의 아이',role:'공중화장실',q:'유품: 깨진 손거울',badge:'C',wide:1},
+ {f:'anomaly',fac:'ANOMALY',c:'#ff6fae',img:'p_F4',name:'비를 기다리는 소녀',role:'비 오는 골목',q:'유품: 파란 우산 고리',badge:'C',wide:1},
+ {f:'anomaly',fac:'ANOMALY',c:'#ff6fae',img:'p_F5',name:'철거지의 수호자',role:'재개발 구역',q:'유품: 녹슨 명찰',badge:'A',wide:1},
+ {f:'anomaly',fac:'ANOMALY',c:'#ff6fae',img:'p_F6',name:'상품이 된 소녀',role:'심야 오락실',q:'유품: 낡은 인형 키링',badge:'B',wide:1},
+];
+const G=document.getElementById('grid');
+const gcol=v=>v<50?'var(--ice)':v<70?'#f0a640':'var(--stamp)';
+G.innerHTML=P.map((p,i)=>`<article class="p${p.wide?' wide':''}" data-f="${p.f}" style="--c:${p.c}">
+ <button class="pic${p.tf?' can':''}" ${p.tf?`aria-label="${p.name} 변신 모습 보기" aria-pressed="false"`:'tabindex="-1"'}>
+  <img class="main" src="img/${p.img}.webp" alt="${p.name}" loading="lazy">
+  ${p.tf?`<img class="alt" src="img/${p.tf}.webp" alt="${p.name} 변신" loading="lazy">`:''}
+  <span class="badge">${p.badge||('☠ '+p.con)}</span>
+  ${p.tf?'<span class="flip">✦ 변신</span>':''}
+ </button>
+ <div class="fac">${p.fac}</div><h3>${p.name}</h3><p class="role">${p.role}</p><q>${p.q}</q>
+ ${p.con!=null?`<div class="bar">오염<i><b style="width:${p.con}%;--g:${gcol(p.con)}"></b></i>${p.con}</div>`:''}
+</article>`).join('');
+G.querySelectorAll('.pic.can').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('tf');b.setAttribute('aria-pressed',on)}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+ G.querySelectorAll('.p').forEach(a=>a.hidden=!(t.dataset.f==='all'||a.dataset.f===t.dataset.f));
+}));
+</script>
+
+</body>
+</html>
